@@ -1,46 +1,23 @@
-# Notice
+# Neverdark
 
-The component and platforms in this repository are not meant to be used by a
-user, but as a "blueprint" that custom component developers can build
-upon, to make more awesome stuff.
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg?style=for-the-badge)](https://github.com/custom-components/hacs)
+![GitHub Release](https://img.shields.io/github/v/release/mlankamp/homeassistant-neverdark?style=for-the-badge)
+[![hacs_downloads](https://img.shields.io/github/downloads/mlankamp/homeassistant-neverdark/latest/total?style=for-the-badge)](https://github.com/mlankamp/homeassistant-neverdark/releases/latest)
+![GitHub License](https://img.shields.io/github/license/mlankamp/homeassistant-neverdark?style=for-the-badge)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/y/mlankamp/homeassistant-neverdark?style=for-the-badge)
+![Maintenance](https://img.shields.io/maintenance/yes/2026?style=for-the-badge)
 
-HAVE FUN! 😎
+## Description
 
-## Why?
+This custom component integrates Neverdark Foreplaces into Home Assistant (https://www.home-assistant.io).
 
-This is simple, by having custom_components look (README + structure) the same
-it is easier for developers to help each other and for users to start using them.
-
-If you are a developer and you want to add things to this "blueprint" that you think more
-developers will have use for, please open a PR to add it :)
-
-## What?
-
-This repository contains multiple files, here is a overview:
-
-File | Purpose | Documentation
--- | -- | --
-`.devcontainer.json` | Used for development/testing with Visual Studio Code. | [Documentation](https://code.visualstudio.com/docs/remote/containers)
-`.github/ISSUE_TEMPLATE/*.yml` | Templates for the issue tracker | [Documentation](https://help.github.com/en/github/building-a-strong-community/configuring-issue-templates-for-your-repository)
-`custom_components/integration_blueprint/*` | Integration files, this is where everything happens. | [Documentation](https://developers.home-assistant.io/docs/creating_component_index)
-`CONTRIBUTING.md` | Guidelines on how to contribute. | [Documentation](https://help.github.com/en/github/building-a-strong-community/setting-guidelines-for-repository-contributors)
-`LICENSE` | The license file for the project. | [Documentation](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/licensing-a-repository)
-`README.md` | The file you are reading now, should contain info about the integration, installation and configuration instructions. | [Documentation](https://help.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax)
-`requirements.txt` | Python packages used for development/lint/testing this integration. | [Documentation](https://pip.pypa.io/en/stable/user_guide/#requirements-files)
-
-## How?
-
-1. Create a new repository in GitHub, using this repository as a template by clicking the "Use this template" button in the GitHub UI.
-1. Open your new repository in Visual Studio Code devcontainer (Preferably with the "`Dev Containers: Clone Repository in Named Container Volume...`" option).
-1. Rename all instances of the `integration_blueprint` to `custom_components/<your_integration_domain>` (e.g. `custom_components/awesome_integration`).
-1. Rename all instances of the `Integration Blueprint` to `<Your Integration Name>` (e.g. `Awesome Integration`).
-1. Run the `scripts/develop` to start HA and test out your new integration.
-
-## Next steps
-
-These are some next steps you may want to look into:
-- Add tests to your integration, [`pytest-homeassistant-custom-component`](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component) can help you get started.
-- Add brand images (logo/icon).
-- Create your first release.
-- Share your integration on the [Home Assistant Forum](https://community.home-assistant.io/).
-- Submit your integration to [HACS](https://hacs.xyz/docs/publish/start).
+> [!TIP]
+> #### Support Instructions
+> Please check the [FAQ](https://github.com/mlankamp/homeassistant-neverdark/blob/main/FAQ.md) for common problems and solutions, review any pinned and active [discussions](https://github.com/mlankamp/homeassistant-neverdark/discussions), and review any open [issues](https://github.com/mlankamp/homeassistant-neverdark/issues) before creating a new issue or discussion.
+>
+> Do not post "me too" comments on existing issues (but feel free to thumbs up or subscribe to notifications on issues where you have the same issue) or assume that if you have a similar error, that it is the same.   Unless the error is identical, it is probably not the same error.
+>
+> Always consider whether you should raise an issue for a bug in the integration or if you need help setting things up or configuring your integration.
+> If you require support, please check if there is an existing discussion that has an answer for your question, or ask a question in the discussion section.
+>
+> If you believe you have found an issue that is a bug, please make sure you follow the instructions in the issue template when raising your issue.

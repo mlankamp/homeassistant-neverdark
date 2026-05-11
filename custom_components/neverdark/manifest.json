@@ -1,0 +1,16 @@
+{
+  "domain": "neverdark",
+  "name": "Neverdark",
+  "codeowners": [
+    "@mlankamp"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/mlankamp/homeassistant-neverdark",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mlankamp/homeassistant-neverdark/issues",
+  "integration_type": "device",
+  "version": "0.1.0",
+  "requirements": [
+    "aioneverdark==0.3.0"
+  ]
+}
