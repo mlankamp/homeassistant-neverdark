@@ -49,14 +49,6 @@ STATESENSORS: tuple[NeverdarkSensorEntityDescription, ...] = (
         native_unit_of_measurement=PERCENTAGE,
         icon="mdi:fuel",
     ),
-    NeverdarkSensorEntityDescription(
-        key="target_temperature",
-        translation_key="target_temperature",
-        stats_fn=lambda stats: stats.target_temperature,
-        state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=PERCENTAGE,
-        icon="mdi:thermometer",
-    ),
 )
 
 

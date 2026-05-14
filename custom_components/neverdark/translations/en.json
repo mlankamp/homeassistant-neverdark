@@ -19,6 +19,11 @@
         }
     },
     "entity": {
+        "number": {
+            "target_temperature": {
+                "name": "Target Temperature"
+            }
+        },
         "sensor": {
             "home_wifi": {
                 "name": "Wi-Fi Network"
@@ -28,9 +33,6 @@
             },
             "fuel": {
                 "name": "Fuel Level"
-            },
-            "target_temperature": {
-                "name": "Target Temperature"
             }
         }
     }
