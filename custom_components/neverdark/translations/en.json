@@ -17,5 +17,21 @@
                 }
             }
         }
+    },
+    "entity": {
+        "sensor": {
+            "home_wifi": {
+                "name": "Wi-Fi Network"
+            },
+            "dev_mac": {
+                "name": "MAC Address"
+            },
+            "fuel": {
+                "name": "Fuel Level"
+            },
+            "target_temperature": {
+                "name": "Target Temperature"
+            }
+        }
     }
 }

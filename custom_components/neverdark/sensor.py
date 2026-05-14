@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
 
 from aioneverdark import FireplaceInfo, FireplaceStats
 from homeassistant.components.sensor import (
@@ -28,13 +29,13 @@ class NeverdarkSensorEntityDescription(SensorEntityDescription):
 INFOSENSORS: tuple[NeverdarkSensorEntityDescription, ...] = (
     NeverdarkSensorEntityDescription(
         key="home_wifi",
-        name="wifi",
+        translation_key="home_wifi",
         info_fn=lambda data: data.home_wifi,
         icon="mdi:wifi",
     ),
     NeverdarkSensorEntityDescription(
         key="dev_mac",
-        name="mac",
+        translation_key="dev_mac",
         info_fn=lambda data: data.dev_mac,
     ),
 )
@@ -42,7 +43,7 @@ INFOSENSORS: tuple[NeverdarkSensorEntityDescription, ...] = (
 STATESENSORS: tuple[NeverdarkSensorEntityDescription, ...] = (
     NeverdarkSensorEntityDescription(
         key="fuel",
-        name="fuel",
+        translation_key="fuel",
         stats_fn=lambda stats: stats.fuel,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
@@ -50,7 +51,7 @@ STATESENSORS: tuple[NeverdarkSensorEntityDescription, ...] = (
     ),
     NeverdarkSensorEntityDescription(
         key="target_temperature",
-        name="targetTemperature",
+        translation_key="target_temperature",
         stats_fn=lambda stats: stats.target_temperature,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
