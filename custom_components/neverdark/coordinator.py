@@ -1,32 +1,61 @@
-"""DataUpdateCoordinator for neverdark."""
+"""NeverdarkCoordinator for Neverdark integration."""
 
-from __future__ import annotations
-
-from typing import TYPE_CHECKING, Any
-
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from aioneverdark import (
+    FireplaceInfo,
+    FireplaceStats,
+    NeverdarkApiError,
+    NeverdarkClient,
+)
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import CONF_IP_ADDRESS
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import (
-    IntegrationBlueprintApiClientAuthenticationError,
-    IntegrationBlueprintApiClientError,
-)
+from .const import DOMAIN, LOGGER, SCAN_INTERVAL
 
-if TYPE_CHECKING:
-    from .data import IntegrationBlueprintConfigEntry
+type NeverdarkConfigEntry = ConfigEntry[NeverdarkCoordinator]
 
 
-# https://developers.home-assistant.io/docs/integration_fetching_data#coordinated-single-api-poll-for-data-for-all-entities
-class BlueprintDataUpdateCoordinator(DataUpdateCoordinator):
-    """Class to manage fetching data from the API."""
+class NeverdarkCoordinator(DataUpdateCoordinator[FireplaceStats]):
+    """Class to manage fetching data from the Neverdark API."""
 
-    config_entry: IntegrationBlueprintConfigEntry
+    def __init__(self, hass: HomeAssistant, config_entry: NeverdarkConfigEntry) -> None:
+        """Initialize Arve coordinator."""
+        super().__init__(
+            hass,
+            LOGGER,
+            config_entry=config_entry,
+            name=DOMAIN,
+            update_interval=SCAN_INTERVAL,
+            always_update=True,
+        )
 
-    async def _async_update_data(self) -> Any:
-        """Update data via library."""
+        self.client = NeverdarkClient(
+            self.config_entry.data[CONF_IP_ADDRESS],
+            session=async_get_clientsession(hass),
+        )
+
+        self.stats: FireplaceStats | None = None
+        self.info: FireplaceInfo | None = None
+
+    async def _async_setup(self):
+        """Set up the coordinator.
+
+        This is the place to set up your coordinator,
+        or to load data, that only needs to be loaded once.
+
+        This method will be called automatically during
+        coordinator.async_config_entry_first_refresh.
+        """
+        self.info = await self.client.get_info()
+
+    async def _async_update_data(self) -> FireplaceStats:
+        """Fetch data from API endpoint."""
         try:
-            return await self.config_entry.runtime_data.client.async_get_data()
-        except IntegrationBlueprintApiClientAuthenticationError as exception:
-            raise ConfigEntryAuthFailed(exception) from exception
-        except IntegrationBlueprintApiClientError as exception:
-            raise UpdateFailed(exception) from exception
+            self.stats = await self.client.get_stats()
+
+        except NeverdarkApiError as err:
+            raise UpdateFailed("Unable to connect to the neverdark device") from err
+
+        return self.stats

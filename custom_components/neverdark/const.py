@@ -1,8 +1,10 @@
-"""Constants for neverdark."""
+"""Constants for the Neverdark integration."""
 
-from logging import Logger, getLogger
-
-LOGGER: Logger = getLogger(__package__)
+import logging
+from datetime import timedelta
 
 DOMAIN = "neverdark"
-ATTRIBUTION = "Data provided by http://jsonplaceholder.typicode.com/"
+
+LOGGER = logging.getLogger(__package__)
+
+SCAN_INTERVAL = timedelta(seconds=5)
